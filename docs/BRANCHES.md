@@ -1,33 +1,20 @@
-# Branch system & demo instance
+# About this repository
 
-[← Back to Marcia Recipe](../README.md)
+[← Back to README](../README.md)
 
-## Branch system
+This repository builds and deploys the **public demo instance** of
+[Marcia Recipe](https://github.com/rickycbanks/Marcia_Recipe).
 
-This repository uses a four-branch system:
+- **Live demo:** https://recipes-demo.inthesky.dev — sign in with the demo account (see README).
+- **Reset to a seeded state every hour** (at :00 UTC) by the `Reset Demo` action; every deploy
+  runs the same seed restore automatically.
+- The seed lives in `scripts/demo-seed/` and is validated by CI on changes to it
+  (`Validate Demo Seed`).
+- Feature development happens in the main Marcia Recipe repository; its `main` is merged into
+  this repo's `main` by `scripts/sync-sites.sh` (see the dev repo's docs).
 
-| Branch | Purpose |
-| --- | --- |
-| `main` | Main development branch. All feature work lands here first. |
-| `for_personal` | Builds the personal instance deployed to Oracle Cloud. Pushes to this branch trigger the `Deploy Personal` GitHub Action. |
-| `for_demo` | Builds the public demo instance deployed to Oracle Cloud. Pushes to this branch trigger the `Deploy Demo` GitHub Action. The demo is **seeded and auto-reset every hour** — see [Demo instance](#demo-instance) below. |
-| `for_public` | Tagged releases for self-hosters who want to download and run their own instance. Releases are cut from this branch. |
-
-## Demo instance
-
-A live demo is hosted at **https://recipes-demo.inthesky.dev** (note the hyphen — underscores
-are not valid in domain names per RFC 1034 and Let's Encrypt will not issue certificates for them).
-
-- **Username:** `demo`
-- **Password:** `demo123456`
-
-The demo is **reset to a seeded state every hour** (at :00 UTC) via a cron job on the host that
-restores from a seed backup. The seed contains the owner account above and 8 sample recipes
-(2 breakfast, 2 dinner, 2 lunch, 2 dessert) with images. Any changes made to the demo — new
-recipes, edited recipes, new accounts — are wiped on the next reset.
-
-The reset is also available as a manual GitHub Action (`Reset Demo` workflow) for on-demand resets.
+**Deploys:** push to `main` → `Deploy Demo` action → build on the Oracle Cloud host
+(`~/marcia-recipe-demo`, port 3001 behind Caddy).
 
 > **Security note:** the demo account is intentionally low-security. Do not store anything
-> sensitive on the demo instance. The personal instance (`for_personal` branch) is separate and
-> uses its own credentials and data volume.
+> sensitive on the demo instance.

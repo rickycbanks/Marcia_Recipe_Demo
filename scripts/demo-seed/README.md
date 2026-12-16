@@ -3,7 +3,7 @@
 This directory is the **immutable canonical source** for the public demo at
 https://recipes-demo.inthesky.dev. It is committed to the repository and
 restored into the demo `DATA_ROOT` on every reset (hourly and after every
-`for_demo` deploy). Public-writable user changes are wiped on each reset.
+`main` deploy). Public-writable user changes are wiped on each reset.
 
 > This seed was authored directly from researched Pexels source photos (see
 > [`SOURCES.md`](./SOURCES.md)). **A human must still visually confirm every

@@ -25,11 +25,11 @@ jobs:
           script: |
             set -euo pipefail
             cd ~/marcia-recipe-demo
-            # Keep the host checkout in sync with origin/for_demo so the tools
+            # Keep the host checkout in sync with origin/main so the tools
             # image and seed are never stale (no-op when already current).
-            git fetch origin for_demo
-            git checkout for_demo
-            git reset --hard origin/for_demo
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
             # Ensure the seed-restore tools image exists (no-op if already built).
             docker compose build seed-restore
             # Wipe + restore the demo DATA_ROOT from the immutable repo-managed
